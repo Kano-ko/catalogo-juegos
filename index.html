@@ -3,92 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catalogo de juegos</title>
+<title>Skatos Game Catalog · Catálogo de juegos</title>
+<meta name="description" content="Explora los juegos disponibles en Skatos Gamestore, organizados por sagas y siempre actualizados.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23c0263a'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Arial,sans-serif'%20font-size='38'%20font-weight='700'%20text-anchor='middle'%20fill='white'%3ES%3C/text%3E%3C/svg%3E">
 <style>
-  :root { color-scheme: dark; --fondo:#0e0e11; --panel:#17171d; --borde:#2b2b36; --texto:#e7e3ee; --apagado:#9a96a8; --acento:#c0263a; }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--fondo); color:var(--texto); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  header { position:sticky; top:0; z-index:1; background:rgba(14,14,17,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--borde); padding:18px 16px 14px; }
-  .contenido { width:100%; max-width:900px; margin:0 auto; }
-  .marca { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
-  h1 { margin:0; font-size:1.25rem; letter-spacing:.06em; text-transform:uppercase; }
-  h1 span { color:var(--acento); }
-  .skatos { margin:0; font-size:.95rem; font-weight:600; letter-spacing:.04em; color:var(--texto); }
-  .skatos::before { content:"·"; color:var(--acento); margin-right:10px; }
-  .buscador { display:flex; gap:10px; align-items:center; margin-top:12px; }
-  input { flex:1; min-width:0; font:inherit; color:var(--texto); background:var(--panel); border:1px solid var(--borde); border-radius:10px; padding:11px 14px; outline:none; }
-  input:focus { border-color:var(--acento); }
-  #contar { color:var(--apagado); font-size:.9rem; white-space:nowrap; }
-  main { flex:1; padding:8px 16px 40px; }
-  footer { border-top:1px solid var(--borde); padding:18px 16px 26px; color:var(--apagado); font-size:.92rem; text-align:center; }
-  footer a { color:#e2536a; text-decoration:none; font-weight:600; }
+  :root { color-scheme:dark; --fondo:#0b0b0f; --panel:#15151c; --panel2:#1c1c26; --borde:#2a2a36; --texto:#eeeaf4; --apagado:#9a96a8; --acento:#c0263a; --acento-claro:#e2536a; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--fondo); color:var(--texto); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .contenido { width:100%; max-width:980px; margin:0 auto; padding:0 20px; }
+  .logo { display:inline-flex; align-items:center; gap:12px; text-decoration:none; }
+  .logo-marca { width:40px; height:40px; border-radius:11px; background:var(--acento); color:#fff; display:grid; place-items:center; font-weight:800; font-size:1.2rem; box-shadow:0 6px 20px rgba(192,38,58,.35); flex:none; }
+  .logo-texto { display:flex; flex-direction:column; line-height:1.25; }
+  .logo-texto strong { font-size:.86rem; letter-spacing:.12em; text-transform:uppercase; }
+  .logo-texto span { font-size:.78rem; color:var(--apagado); }
+  .enlaces { display:flex; align-items:center; gap:8px; }
+  .enlace { text-decoration:none; color:var(--apagado); padding:9px 16px; border-radius:999px; font-size:.92rem; border:1px solid transparent; transition:color .15s ease, background .15s ease; white-space:nowrap; }
+  .enlace:hover { color:#fff; background:var(--panel); }
+  .enlace.activo { color:#fff; background:var(--panel); border-color:var(--borde); }
+  .boton { display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font-weight:700; border-radius:12px; padding:14px 24px; background:var(--acento); color:#fff; box-shadow:0 10px 28px rgba(192,38,58,.35); transition:transform .15s ease, background .15s ease; }
+  .boton:hover { background:#d42d43; transform:translateY(-2px); }
+  .boton.secundario { background:var(--panel); border:1px solid var(--borde); box-shadow:none; color:var(--texto); }
+  .boton.secundario:hover { background:var(--panel2); }
+  .titulo-seccion { margin:0 0 6px; font-size:clamp(1.3rem,3vw,1.6rem); letter-spacing:-.01em; }
+  .bajada { margin:0 0 20px; color:var(--apagado); }
+  footer { border-top:1px solid var(--borde); padding:22px 20px 28px; color:var(--apagado); font-size:.92rem; text-align:center; }
+  footer a { color:var(--acento-claro); text-decoration:none; font-weight:600; }
   footer a:hover { text-decoration:underline; }
-  section { margin-top:22px; }
-  h2 { margin:0 0 8px; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; color:#e2536a; display:flex; align-items:center; gap:8px; }
-  h2 small { color:var(--apagado); font-weight:400; letter-spacing:0; }
-  ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:8px; }
-  li { background:var(--panel); border:1px solid var(--borde); border-left:3px solid var(--acento); border-radius:8px; padding:10px 12px; overflow-wrap:anywhere; }
-  .vacio { color:var(--apagado); text-align:center; margin-top:48px; }
-  @media (max-width:520px) { .buscador { flex-direction:column; align-items:stretch; } #contar { text-align:right; } }
+  /* Portada */
+  .portada { flex:1; background:radial-gradient(900px 460px at 12% -12%, rgba(192,38,58,.28), transparent 62%), radial-gradient(700px 380px at 100% 0%, rgba(192,38,58,.09), transparent 55%); }
+  .barra { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 0; }
+  .hero { padding:54px 0 10px; max-width:800px; }
+  .etiqueta { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(192,38,58,.14); border:1px solid rgba(192,38,58,.4); color:#f3a3ae; font-size:.76rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  .hero h1 { margin:20px 0 16px; font-size:clamp(2.25rem,6vw,3.9rem); line-height:1.06; letter-spacing:-.025em; }
+  .hero h1 span { color:var(--acento-claro); }
+  .hero p { margin:0 0 28px; max-width:640px; color:#c9c4d6; font-size:clamp(1rem,2.2vw,1.16rem); }
+  .acciones { display:flex; flex-wrap:wrap; gap:12px; }
+  .datos { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:42px 0 0; }
+  .dato { background:var(--panel); border:1px solid var(--borde); border-radius:14px; padding:18px 20px; }
+  .dato strong { display:block; font-size:clamp(1.4rem,3vw,1.8rem); line-height:1.2; letter-spacing:-.02em; }
+  .dato span { color:var(--apagado); font-size:.88rem; }
+  .seccion { padding:40px 0 0; }
+  .caracteristicas { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .tarjeta { background:var(--panel); border:1px solid var(--borde); border-radius:14px; padding:22px; }
+  .icono { width:42px; height:42px; border-radius:11px; background:rgba(192,38,58,.16); color:var(--acento-claro); display:grid; place-items:center; margin-bottom:14px; }
+  .icono svg { width:22px; height:22px; }
+  .tarjeta h3 { margin:0 0 6px; font-size:1.02rem; }
+  .tarjeta p { margin:0; color:var(--apagado); font-size:.93rem; }
+  .fichas { display:flex; flex-wrap:wrap; gap:10px; }
+  .ficha { text-decoration:none; background:var(--panel); border:1px solid var(--borde); border-radius:999px; padding:9px 16px; font-size:.92rem; transition:border-color .15s ease, background .15s ease; }
+  .ficha:hover { border-color:var(--acento); background:rgba(192,38,58,.14); }
+  .ficha-cuenta { color:var(--apagado); font-size:.85em; }
+  .llamada { margin:42px 0 52px; padding:28px; border-radius:18px; border:1px solid rgba(192,38,58,.35); background:linear-gradient(120deg, rgba(192,38,58,.24), rgba(192,38,58,.05)); display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .llamada h2 { margin:0 0 4px; font-size:clamp(1.3rem,3vw,1.55rem); letter-spacing:-.01em; }
+  .llamada p { margin:0; color:#c9c4d6; }
+  /* Catalogo */
+  .cabecera { position:sticky; top:0; z-index:1; padding:16px 0 14px; background:rgba(11,11,15,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--borde); }
+  .cabecera-fila { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .buscador { display:flex; align-items:center; gap:12px; margin-top:14px; }
+  .buscador input { flex:1; min-width:0; font:inherit; color:var(--texto); background:var(--panel); border:1px solid var(--borde); border-radius:12px; padding:12px 16px; outline:none; }
+  .buscador input:focus { border-color:var(--acento); box-shadow:0 0 0 3px rgba(192,38,58,.2); }
+  #contar { color:var(--apagado); font-size:.9rem; white-space:nowrap; }
+  main.catalogo { flex:1; padding-top:28px; padding-bottom:44px; }
+  .titulo-pagina { margin:0 0 4px; font-size:clamp(1.6rem,4vw,2.1rem); letter-spacing:-.02em; }
+  #lista section { margin-top:26px; }
+  .saga { margin:0 0 10px; display:flex; align-items:center; gap:8px; color:var(--acento-claro); font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; }
+  .saga::before { content:""; width:4px; height:15px; border-radius:2px; background:var(--acento); }
+  .saga small { color:var(--apagado); font-weight:400; letter-spacing:0; }
+  #lista ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; }
+  #lista li { background:var(--panel); border:1px solid var(--borde); border-left:3px solid var(--acento); border-radius:9px; padding:11px 14px; overflow-wrap:anywhere; }
+  .vacio { color:var(--apagado); text-align:center; margin:56px 0; }
+  @media (max-width:760px) { .caracteristicas { grid-template-columns:1fr; } .datos { grid-template-columns:1fr; } }
+  @media (max-width:560px) { .buscador { flex-direction:column; align-items:stretch; } #contar { text-align:right; } .barra { padding:18px 0; } .hero { padding-top:36px; } .llamada { padding:22px; } .logo-texto strong { font-size:.78rem; } .enlace { padding:8px 13px; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .boton, .ficha, .enlace { transition:none; } }
 </style>
 </head>
 <body>
-<header>
+<div class="portada">
   <div class="contenido">
-    <div class="marca">
-      <h1>Catalogo <span>de juegos</span></h1>
-      <p class="skatos">Skatos Game Catalog</p>
-    </div>
-    <div class="buscador">
-      <input id="buscar" type="search" placeholder="Buscar juego o saga..." aria-label="Buscar juego o saga" autocomplete="off">
-      <span id="contar" role="status">218 juegos</span>
-    </div>
+    <header class="barra">
+      <a class="logo" href="index.html" aria-label="Skatos Game Catalog, inicio">
+        <span class="logo-marca" aria-hidden="true">S</span>
+        <span class="logo-texto"><strong>Skatos Game Catalog</strong><span>Catálogo de juegos</span></span>
+      </a>
+      <nav class="enlaces" aria-label="Navegación principal">
+        <a class="enlace activo" href="catalogo.html">Catálogo</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <span class="etiqueta">Skatos Gamestore · Catálogo de juegos</span>
+        <h1>Todos tus juegos,<br><span>en un solo lugar.</span></h1>
+        <p>Un catálogo claro y siempre disponible con los juegos de Skatos Gamestore. Explora por sagas, busca por nombre y encuentra tu próximo juego en segundos, desde cualquier dispositivo y sin instalar nada.</p>
+        <div class="acciones">
+          <a class="boton" href="catalogo.html">Explorar catálogo <span aria-hidden="true">→</span></a>
+          <a class="boton secundario" href="#sagas">Ver sagas</a>
+        </div>
+        <div class="datos">
+          <div class="dato"><strong>218</strong><span>juegos disponibles</span></div>
+          <div class="dato"><strong>32</strong><span>sagas para explorar</span></div>
+          <div class="dato"><strong>24/7</strong><span>siempre en línea</span></div>
+        </div>
+      </section>
+
+      <section class="seccion" aria-labelledby="titulo-aqui">
+        <h2 class="titulo-seccion" id="titulo-aqui">¿Qué encontrarás aquí?</h2>
+        <p class="bajada">Todo lo necesario para descubrir tu próximo juego sin perder tiempo.</p>
+        <div class="caracteristicas">
+          <article class="tarjeta">
+            <div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></div>
+            <h3>Organizado por sagas</h3>
+            <p>Cada juego está agrupado con su saga para que explores colecciones completas de un vistazo.</p>
+          </article>
+          <article class="tarjeta">
+            <div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+            <h3>Buscador instantáneo</h3>
+            <p>Escribe el nombre de un juego o de una saga y encuéntralo al momento.</p>
+          </article>
+          <article class="tarjeta">
+            <div class="icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></div>
+            <h3>Siempre actualizado</h3>
+            <p>El catálogo se renueva cada vez que cambia la lista de juegos disponibles.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="seccion" id="sagas" aria-labelledby="titulo-sagas">
+  <h2 class="titulo-seccion" id="titulo-sagas">Sagas destacadas</h2>
+  <p class="bajada">Las colecciones con más juegos. Pulsa una para verla en el catálogo.</p>
+  <div class="fichas">
+<a class="ficha" href="catalogo.html?q=LEGO">LEGO <span class="ficha-cuenta">(38)</span></a>
+<a class="ficha" href="catalogo.html?q=Resident%20Evil">Resident Evil <span class="ficha-cuenta">(21)</span></a>
+<a class="ficha" href="catalogo.html?q=Grand%20Theft%20Auto">Grand Theft Auto <span class="ficha-cuenta">(12)</span></a>
+<a class="ficha" href="catalogo.html?q=Assassin%27s%20Creed">Assassin&#x27;s Creed <span class="ficha-cuenta">(10)</span></a>
+<a class="ficha" href="catalogo.html?q=Five">Five <span class="ficha-cuenta">(10)</span></a>
+<a class="ficha" href="catalogo.html?q=Halo">Halo <span class="ficha-cuenta">(6)</span></a>
+<a class="ficha" href="catalogo.html?q=Hollow%20Knight">Hollow Knight <span class="ficha-cuenta">(5)</span></a>
+<a class="ficha" href="catalogo.html?q=Batman%20Arkham">Batman Arkham <span class="ficha-cuenta">(4)</span></a>
   </div>
-</header>
-<main class="contenido">
-  <div id="lista"></div>
-  <p id="vacio" class="vacio" hidden>No hay ningun juego que coincida con esa busqueda.</p>
-</main>
+</section>
+
+      <section class="llamada">
+        <div>
+          <h2>¿Listo para encontrar tu próximo juego?</h2>
+          <p>Entra al catálogo completo y explora los 218 juegos disponibles.</p>
+        </div>
+        <a class="boton" href="catalogo.html">Ver catálogo completo <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+  </div>
+</div>
 <footer>
   <div class="contenido">
     Contacto: <a href="https://www.instagram.com/skatos.gamestore/" target="_blank" rel="noopener">Instagram @skatos.gamestore</a>
   </div>
 </footer>
-<script>
-const DATOS = [["Assassin's Creed", "Assassin's Creed Brotherhood"], ["Assassin's Creed", "Assassin's Creed II"], ["Assassin's Creed", "Assassin's Creed III"], ["Assassin's Creed", "Assassin's Creed IV Black Flag"], ["Assassin's Creed", "Assassin's Creed Liberation"], ["Assassin's Creed", "Assassin's Creed Odyssey"], ["Assassin's Creed", "Assassin's Creed Origins"], ["Assassin's Creed", "Assassin's Creed Revelations"], ["Assassin's Creed", "Assassin's Creed Rogue"], ["Assassin's Creed", "Assassin's Creed Valhalla"], ["Batman Arkham", "Batman: Arkham Asylum GOTY Edition"], ["Batman Arkham", "Batman: Arkham City GOTY"], ["Batman Arkham", "Batman: Arkham Knight"], ["Batman Arkham", "Batman: Arkham Origins"], ["BioShock", "BioShock 2 Remastered"], ["BioShock", "BioShock Infinite"], ["BioShock", "BioShock Remastered"], ["Cyberpunk 2077", "Cyberpunk 2077"], ["Cyberpunk 2077", "Cyberpunk 2077: Phantom Liberty"], ["DARK SOULS", "DARK SOULS II"], ["DARK SOULS", "DARK SOULS III"], ["DARK SOULS", "DARK SOULS: REMASTERED"], ["Devil May Cry", "Devil May Cry 5"], ["Devil May Cry", "Devil May Cry HD Collection"], ["Dishonored", "Dishonored"], ["Dishonored", "Dishonored 2"], ["DOOM", "DOOM"], ["DOOM", "DOOM Eternal"], ["DOOM", "DOOM: The Dark Ages"], ["Dragon Age", "Dragon Age Inquisition"], ["Dragon Age", "Dragon Age: Origins - Ultimate Edition"], ["Dying Light", "Dying Light"], ["Dying Light", "Dying Light 2: Reloaded Edition"], ["Fallout", "Fallout 3 - Game of the Year Edition"], ["Fallout", "Fallout 4"], ["Fallout", "Fallout: New Vegas"], ["Far Cry", "Far Cry 3"], ["Far Cry", "Far Cry 5"], ["Far Cry", "Far Cry New Dawn"], ["Far Cry", "Far Cry Primal"], ["FINAL FANTASY VII", "FINAL FANTASY VII REBIRTH"], ["FINAL FANTASY VII", "FINAL FANTASY VII REMAKE INTERGRADE"], ["Five", "Five Laps at Freddy's Demo"], ["Five", "Five Nights at Freddy's"], ["Five", "Five Nights at Freddy's 2"], ["Five", "Five Nights at Freddy's 3"], ["Five", "Five Nights at Freddy's 4"], ["Five", "FIVE NIGHTS AT FREDDY'S: HELP WANTED"], ["Five", "Five Nights at Freddy's: Into the Pit"], ["Five", "Five Nights at Freddy's: Secret of the Mimic"], ["Five", "Five Nights at Freddy's: Security Breach"], ["Five", "Five Nights at Freddy's: Sister Location"], ["God of War", "God of War"], ["God of War", "God of War Ragnarök"], ["Grand Theft Auto", "Grand Theft Auto"], ["Grand Theft Auto", "Grand Theft Auto 2"], ["Grand Theft Auto", "Grand Theft Auto III"], ["Grand Theft Auto", "Grand Theft Auto III - The Definitive Edition"], ["Grand Theft Auto", "Grand Theft Auto IV: The Complete Edition"], ["Grand Theft Auto", "Grand Theft Auto V Enhanced"], ["Grand Theft Auto", "Grand Theft Auto V Legacy"], ["Grand Theft Auto", "Grand Theft Auto: Episodes from Liberty City"], ["Grand Theft Auto", "Grand Theft Auto: San Andreas"], ["Grand Theft Auto", "Grand Theft Auto: San Andreas - The Definitive Edition"], ["Grand Theft Auto", "Grand Theft Auto: Vice City"], ["Grand Theft Auto", "Grand Theft Auto: Vice City - The Definitive Edition"], ["Half-Life", "Half-Life"], ["Half-Life", "Half-Life 2"], ["Halo", "Halo Infinite"], ["Halo", "Halo Infinite (Campaign)"], ["Halo", "Halo Wars: Definitive Edition"], ["Halo", "Halo: Campaign Evolved"], ["Halo", "Halo: Spartan Strike"], ["Halo", "Halo: The Master Chief Collection"], ["Hollow Knight", "Hollow Knight"], ["Hollow Knight", "Hollow Knight - Gods & Nightmares"], ["Hollow Knight", "Hollow Knight - Official Soundtrack"], ["Hollow Knight", "Hollow Knight: Silksong"], ["Hollow Knight", "Hollow Knight: Silksong Soundtrack"], ["Horizon", "Horizon Forbidden West Complete Edition"], ["Horizon", "Horizon Zero Dawn Complete Edition"], ["LEGO", "LEGO 2K Drive"], ["LEGO", "LEGO Batman 2: DC Super Heroes"], ["LEGO", "LEGO Batman 3: Beyond Gotham"], ["LEGO", "LEGO Batman: Legacy of the Dark Knight"], ["LEGO", "LEGO Batman: The Videogame"], ["LEGO", "LEGO Brawls"], ["LEGO", "LEGO Brawls Demo"], ["LEGO", "LEGO Bricktales"], ["LEGO", "LEGO Bricktales Demo"], ["LEGO", "LEGO Builder's Journey"], ["LEGO", "LEGO City Undercover"], ["LEGO", "LEGO DC Super-Villains"], ["LEGO", "LEGO Harry Potter Collection"], ["LEGO", "LEGO Harry Potter: Years 1-4"], ["LEGO", "LEGO Harry Potter: Years 5-7"], ["LEGO", "LEGO Horizon Adventures"], ["LEGO", "LEGO Indiana Jones 2: The Adventure Continues"], ["LEGO", "LEGO Indiana Jones: The Original Adventures"], ["LEGO", "LEGO Jurassic World"], ["LEGO", "LEGO MARVEL Super Heroes"], ["LEGO", "LEGO MARVEL Super Heroes 2"], ["LEGO", "LEGO MARVEL's Avengers"], ["LEGO", "LEGO Minifigures Online"], ["LEGO", "LEGO Party!"], ["LEGO", "LEGO Pirates of the Caribbean The Video Game"], ["LEGO", "LEGO Star Wars III: The Clone Wars"], ["LEGO", "LEGO Star Wars: The Complete Saga"], ["LEGO", "LEGO STAR WARS: The Force Awakens"], ["LEGO", "LEGO Star Wars: The Skywalker Saga"], ["LEGO", "LEGO The Hobbit"], ["LEGO", "LEGO The Incredibles"], ["LEGO", "LEGO The Lord of the Rings"], ["LEGO", "LEGO Voyagers"], ["LEGO", "LEGO Worlds"], ["LEGO", "LEGO: Universe"], ["LEGO", "The LEGO Movie - Videogame"], ["LEGO", "The LEGO Movie 2 - Videogame"], ["LEGO", "The LEGO NINJAGO Movie Video Game"], ["Mafia", "Mafia II: Definitive Edition"], ["Mafia", "Mafia III: Definitive Edition"], ["Mafia", "Mafia: Definitive Edition"], ["Marvel's Spider-Man", "Marvel's Spider-Man 2"], ["Marvel's Spider-Man", "Marvel's Spider-Man: Miles Morales"], ["Marvel's Spider-Man", "Marvel’s Spider-Man Remastered"], ["Mass Effect", "Mass Effect Legendary Edition"], ["Mass Effect", "Mass Effect: Andromeda"], ["METAL GEAR SOLID V", "METAL GEAR SOLID V: GROUND ZEROES"], ["METAL GEAR SOLID V", "METAL GEAR SOLID V: THE PHANTOM PAIN"], ["Metro", "Metro 2033 Redux"], ["Metro", "Metro Exodus"], ["Metro", "Metro: Last Light Complete Edition"], ["Outlast", "Outlast"], ["Outlast", "Outlast 2"], ["Portal", "Portal"], ["Portal", "Portal 2"], ["Red Dead", "Red Dead Online"], ["Red Dead", "Red Dead Redemption"], ["Red Dead", "Red Dead Redemption 2"], ["Resident Evil", "BIOHAZARD 7 resident evil グロテスクVer."], ["Resident Evil", "Resident Evil"], ["Resident Evil", "Resident Evil (1996)"], ["Resident Evil", "Resident Evil 0"], ["Resident Evil", "Resident Evil 2"], ["Resident Evil", "Resident Evil 2 (1998)"], ["Resident Evil", "Resident Evil 3"], ["Resident Evil", "Resident Evil 3 Nemesis (1999)"], ["Resident Evil", "Resident Evil 4"], ["Resident Evil", "Resident Evil 4 (2005)"], ["Resident Evil", "Resident Evil 5"], ["Resident Evil", "Resident Evil 6"], ["Resident Evil", "Resident Evil 7 Biohazard"], ["Resident Evil", "Resident Evil Re:Verse"], ["Resident Evil", "Resident Evil Requiem"], ["Resident Evil", "RESIDENT EVIL RESISTANCE"], ["Resident Evil", "Resident Evil Revelations"], ["Resident Evil", "Resident Evil Revelations 2"], ["Resident Evil", "Resident Evil Village"], ["Resident Evil", "Resident Evil: Operation Raccoon City"], ["Resident Evil", "Umbrella Corps"], ["STAR WARS Jedi", "STAR WARS Jedi: Fallen Order"], ["STAR WARS Jedi", "STAR WARS Jedi: Survivor"], ["Watch_Dogs", "Watch_Dogs"], ["Watch_Dogs", "Watch_Dogs 2"], ["VARIOS", "007 First Light"], ["VARIOS", "ACE COMBAT 8: WINGS OF THEVE"], ["VARIOS", "Amnesia: The Dark Descent"], ["VARIOS", "Atomic Heart"], ["VARIOS", "BeamNG.drive"], ["VARIOS", "Black Myth: Wukong"], ["VARIOS", "Clair Obscur: Expedition 33"], ["VARIOS", "Control Ultimate Edition"], ["VARIOS", "Days Gone"], ["VARIOS", "DEATH STRANDING DIRECTOR'S CUT"], ["VARIOS", "DEATHLOOP"], ["VARIOS", "Detroit: Become Human"], ["VARIOS", "Diablo IV"], ["VARIOS", "ELDEN RING"], ["VARIOS", "Euro Truck Simulator 2"], ["VARIOS", "Freddy Fazbear's Pizzeria Simulator"], ["VARIOS", "Gears of War: E-Day"], ["VARIOS", "Ghost of Tsushima DIRECTOR'S CUT"], ["VARIOS", "Hades"], ["VARIOS", "HITMAN World of Assassination"], ["VARIOS", "Hogwarts Legacy"], ["VARIOS", "Jagged Alliance 2 Gold: Unfinished Business"], ["VARIOS", "Jurassic World Evolution 2"], ["VARIOS", "Just Cause 3"], ["VARIOS", "Left 4 Dead 2"], ["VARIOS", "Mad Max"], ["VARIOS", "Mortal Kombat 1"], ["VARIOS", "Persona 5 Royal"], ["VARIOS", "Phantom Blade Zero"], ["VARIOS", "Phasmophobia"], ["VARIOS", "Ratchet & Clank: Rift Apart"], ["VARIOS", "Returnal"], ["VARIOS", "Rise of the Tomb Raider"], ["VARIOS", "Sekiro: Shadows Die Twice"], ["VARIOS", "Shadow of the Tomb Raider"], ["VARIOS", "Sleeping Dogs: Definitive Edition"], ["VARIOS", "Sons Of The Forest"], ["VARIOS", "Spider-Man: Shattered Dimensions"], ["VARIOS", "Stardew Valley"], ["VARIOS", "Terraria"], ["VARIOS", "The Amazing Spider-Man"], ["VARIOS", "The Amazing Spider-Man 2"], ["VARIOS", "The Elder Scrolls V: Skyrim Special Edition"], ["VARIOS", "The Forest"], ["VARIOS", "The Last of Us Part I"], ["VARIOS", "The Last of Us Part II Remastered"], ["VARIOS", "The Witcher 2: Assassins of Kings Enhanced Edition"], ["VARIOS", "The Witcher 3: Wild Hunt — Remastered"], ["VARIOS", "The Witcher: Enhanced Edition"], ["VARIOS", "Tom Clancy's The Division"], ["VARIOS", "Tomb Raider"], ["VARIOS", "Ultimate Custom Night"], ["VARIOS", "UNCHARTED: Legacy of Thieves Collection"], ["VARIOS", "Watch Dogs: Legion"]];
-const normalizar = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const lista = document.getElementById("lista");
-const buscar = document.getElementById("buscar");
-const contar = document.getElementById("contar");
-const vacio = document.getElementById("vacio");
-function pintar() {
-  const q = normalizar(buscar.value.trim());
-  const filtrados = DATOS.filter(([saga, juego]) => normalizar(saga + " " + juego).includes(q));
-  lista.replaceChildren();
-  for (const [saga, juego] of filtrados) {
-    let seccion = lista.lastElementChild;
-    if (!seccion || seccion.dataset.saga !== saga) {
-      seccion = document.createElement("section");
-      seccion.dataset.saga = saga;
-      const titulo = document.createElement("h2");
-      const cuenta = document.createElement("small");
-      titulo.append(saga, cuenta);
-      const ul = document.createElement("ul");
-      seccion.append(titulo, ul);
-      lista.append(seccion);
-    }
-    const li = document.createElement("li");
-    li.textContent = juego;
-    seccion.querySelector("ul").append(li);
-  }
-  for (const seccion of lista.children) {
-    seccion.querySelector("small").textContent = "(" + seccion.querySelectorAll("li").length + ")";
-  }
-  contar.textContent = q ? filtrados.length + " de " + DATOS.length + " juegos" : DATOS.length + " juegos";
-  vacio.hidden = filtrados.length > 0;
-}
-buscar.addEventListener("input", pintar);
-pintar();
-</script>
 </body>
 </html>
