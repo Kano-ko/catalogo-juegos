@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Descargar Activador · Skatos Game Catalog</title>
+<meta name="description" content="Descarga el Activador de archivos .LUA de Skatos Gamestore y sigue el paso a paso para instalarlo en Steam.">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root {
+    color-scheme: light;
+    --fondo: #f5f4f6;
+    --superficie: #ffffff;
+    --superficie-2: #faf9fb;
+    --borde: #e4e1e8;
+    --borde-fuerte: #d3ced9;
+    --texto: #17151c;
+    --texto-2: #5b5665;
+    --texto-3: #7d7887;
+    --acento: #d81e39;
+    --acento-oscuro: #b4162d;
+    --acento-suave: #fbe9ed;
+    --radio: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--fondo); }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    border-top: 3px solid var(--acento);
+  }
+  a { color: inherit; }
+  .contenido { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  .salto {
+    position: absolute; left: 16px; top: -60px; z-index: 10;
+    background: var(--texto); color: #fff; padding: 10px 16px; border-radius: 8px;
+    font-weight: 700; text-decoration: none;
+  }
+  .salto:focus { top: 12px; }
+  :focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 6px; }
+
+  /* Cabecera */
+  .barra { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 5; backdrop-filter: blur(8px); }
+  .barra-fila { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-marca { width: 44px; height: 44px; border-radius: 50%; flex: none; object-fit: cover; }
+  .logo-texto { display: flex; flex-direction: column; line-height: 1.25; }
+  .logo-texto strong { font-size: .88rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .logo-texto span { font-size: .76rem; color: var(--texto-3); }
+  .enlaces { display: flex; align-items: center; gap: 4px; }
+  .enlace { text-decoration: none; color: var(--texto-2); padding: 8px 14px; border-radius: 999px; font-size: .9rem; font-weight: 600; white-space: nowrap; }
+  .enlace:hover { color: var(--texto); background: var(--superficie-2); }
+  .enlace.activo { color: var(--acento); background: var(--acento-suave); }
+
+  /* Portada */
+  .inicio { padding: 56px 0 48px; }
+  .portada-rejilla { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .85fr); gap: 48px; align-items: center; }
+  .etiqueta {
+    display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px;
+    color: var(--acento); font-size: .78rem; font-weight: 800;
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+  .etiqueta::before { content: ""; width: 22px; height: 2px; background: var(--acento); }
+  h1 { margin: 0 0 16px; font-size: clamp(2.05rem, 4.6vw, 3.05rem); font-weight: 900; line-height: 1.06; letter-spacing: -.03em; }
+  h1 span { color: var(--acento); }
+  .entradilla { margin: 0 0 28px; max-width: 540px; color: var(--texto-2); font-size: 1.06rem; }
+  .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    text-decoration: none; font-weight: 800; font-size: 1rem;
+    border: 1px solid rgba(255,255,255,.16); border-radius: var(--radio);
+    padding: 14px 22px; background: var(--acento); color: #fff;
+    box-shadow: 0 8px 20px rgba(216,30,57,.22);
+  }
+  .boton:hover { background: var(--acento-oscuro); }
+  .boton svg { width: 20px; height: 20px; flex: none; }
+  .enlace-secundario { color: var(--texto-2); font-weight: 600; text-decoration: none; font-size: .95rem; }
+  .enlace-secundario:hover { color: var(--texto); text-decoration: underline; }
+  .garantias { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 26px 0 0; padding: 0; color: var(--texto-2); font-size: .88rem; }
+  .garantias li { display: inline-flex; align-items: center; gap: 7px; }
+  .garantias svg { width: 16px; height: 16px; color: var(--acento); flex: none; }
+
+  .tarjeta-archivo {
+    background: var(--superficie); border: 1px solid var(--borde); border-radius: 16px;
+    padding: 26px; box-shadow: 0 14px 34px rgba(23,21,28,.06);
+  }
+  .archivo-icono {
+    width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--acento-suave); color: var(--acento); margin-bottom: 16px;
+  }
+  .archivo-icono svg { width: 24px; height: 24px; }
+  .archivo-nombre { margin: 0; font-weight: 800; font-size: 1.02rem; overflow-wrap: anywhere; }
+  .archivo-desc { margin: 2px 0 18px; color: var(--texto-3); font-size: .88rem; }
+  .archivo-datos { margin: 0 0 18px; border-top: 1px solid var(--borde); }
+  .archivo-datos div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--borde); font-size: .9rem; }
+  .archivo-datos dt { color: var(--texto-3); }
+  .archivo-datos dd { margin: 0; font-weight: 700; }
+  .sello { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--acento); font-size: .82rem; font-weight: 700; }
+  .sello svg { width: 17px; height: 17px; flex: none; }
+
+  /* Pasos */
+  .pasos { padding: 48px 0 56px; background: var(--superficie); border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+  .seccion-etiqueta { margin: 0 0 6px; color: var(--acento); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  h2 { margin: 0 0 8px; font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 850; letter-spacing: -.02em; }
+  .bajada { margin: 0 0 30px; max-width: 620px; color: var(--texto-2); }
+  .lista-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; }
+  .lista-pasos > li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 18px; padding: 22px 24px; background: var(--superficie); }
+  .lista-pasos > li + li { border-top: 1px solid var(--borde); }
+  .numero {
+    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--acento-suave); color: var(--acento); font-weight: 800; font-size: .95rem;
+    border: 1px solid rgba(216,30,57,.28); margin-top: 1px;
+  }
+  .lista-pasos h3 { margin: 0 0 4px; font-size: 1.04rem; font-weight: 800; }
+  .lista-pasos p { margin: 0; color: var(--texto-2); font-size: .95rem; }
+  .lista-pasos p + p { margin-top: 10px; }
+  .lista-pasos strong { color: var(--texto); }
+  code { font: .9em ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--fondo); border: 1px solid var(--borde); border-radius: 5px; padding: 1px 5px; color: var(--texto); }
+  .nota { padding-left: 12px; border-left: 2px solid var(--borde-fuerte); color: var(--texto-3) !important; font-size: .88rem !important; }
+  .captura-aviso { margin: 16px 0; max-width: 520px; }
+  .captura-aviso img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--borde-fuerte); box-shadow: 0 10px 24px rgba(23,21,28,.14); }
+  .captura-aviso figcaption { margin-top: 8px; color: var(--texto-3); font-size: .85rem; }
+
+  /* Confianza */
+  .confianza { padding: 48px 0 8px; }
+  .rejilla-confianza { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+  .rejilla-confianza article { background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px; padding: 22px; }
+  .icono-confianza { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--acento-suave); color: var(--acento); margin-bottom: 12px; }
+  .icono-confianza svg { width: 20px; height: 20px; }
+  .rejilla-confianza h3 { margin: 0 0 5px; font-size: 1rem; font-weight: 800; }
+  .rejilla-confianza p { margin: 0; color: var(--texto-2); font-size: .92rem; }
+
+  /* Preguntas */
+  .preguntas { padding: 44px 0 8px; }
+  .preguntas details { background: var(--superficie); border: 1px solid var(--borde); border-radius: 10px; padding: 0 18px; margin-top: 10px; }
+  .preguntas summary { cursor: pointer; padding: 14px 0; font-weight: 700; font-size: .96rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+  .preguntas summary::-webkit-details-marker { display: none; }
+  .preguntas summary::after { content: "+"; color: var(--acento); font-size: 1.25rem; font-weight: 700; line-height: 1; }
+  .preguntas details[open] summary::after { content: "–"; }
+  .preguntas details p { margin: 0 0 16px; color: var(--texto-2); font-size: .93rem; max-width: 720px; }
+  .preguntas details p a { color: var(--acento); font-weight: 700; }
+
+  /* Cierre */
+  .cierre { padding: 32px 0 56px; }
+  .cierre-caja {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    background: var(--superficie); border: 1px solid var(--borde); border-left: 3px solid var(--acento);
+    border-radius: 14px; padding: 26px;
+  }
+  .cierre-caja h2 { margin: 0 0 4px; font-size: 1.25rem; }
+  .cierre-caja p { margin: 0; color: var(--texto-2); font-size: .95rem; }
+  .cierre-acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .boton.secundario { background: var(--superficie); color: var(--texto); border: 1px solid var(--borde-fuerte); box-shadow: none; font-size: .92rem; padding: 11px 18px; }
+  .boton.secundario:hover { background: var(--superficie-2); }
+
+  /* Pie */
+  footer { border-top: 1px solid var(--borde); background: var(--superficie); color: var(--texto-2); font-size: .88rem; }
+  .pie-fila { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 22px; }
+  .pie-fila p { margin: 0; }
+  .pie-fila a { color: var(--acento); font-weight: 700; text-decoration: none; }
+  .pie-fila a:hover { text-decoration: underline; }
+  .pie-enlaces { display: flex; gap: 16px; flex-wrap: wrap; }
+  .pie-enlaces a { color: var(--texto-2); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .portada-rejilla { grid-template-columns: 1fr; gap: 32px; }
+    .rejilla-confianza { grid-template-columns: 1fr; }
+    .inicio { padding-top: 40px; }
+  }
+  @media (max-width: 560px) {
+    .barra-fila { flex-wrap: wrap; }
+    .logo-marca { width: 38px; height: 38px; }
+    .logo-texto strong { font-size: .78rem; }
+    .enlace { padding: 7px 11px; font-size: .85rem; }
+    .lista-pasos > li { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 18px 16px; }
+    .numero { width: 30px; height: 30px; font-size: .88rem; }
+    .acciones { align-items: stretch; flex-direction: column; }
+    .boton { width: 100%; }
+    .enlace-secundario { text-align: center; }
+    .cierre-caja { padding: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="barra">
+  <div class="contenido barra-fila">
+    <a class="logo" href="index.html" aria-label="Skatos Game Catalog, inicio">
+      <img class="logo-marca" src="logo.png" alt="" width="44" height="44">
+      <span class="logo-texto"><strong>Skatos Game Catalog</strong><span>Catálogo de juegos</span></span>
+    </a>
+    <nav class="enlaces" aria-label="Navegación principal">
+      <a class="enlace" href="index.html">Inicio</a>
+      <a class="enlace" href="catalogo.html">Catálogo</a>
+      <a class="enlace activo" href="activador.html" aria-current="page">Activador</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="inicio">
+    <div class="contenido portada-rejilla">
+      <div class="portada-texto">
+        <p class="etiqueta">Activador oficial · Windows</p>
+        <h1>Descarga el Activador de archivos <span>.LUA</span></h1>
+        <p class="entradilla">La herramienta oficial de Skatos Gamestore para activar tus productos en Steam. Descarga el archivo, ábrelo y escribe tu clave de un solo uso.</p>
+        <div class="acciones">
+          <a class="boton" href="descargas/Activador%20Skatos.exe" download="Activador Skatos.exe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+            Descargar Activador Skatos
+          </a>
+          <a class="enlace-secundario" href="catalogo.html">Ver catálogo de juegos <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="garantias">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>No requiere instalación</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Windows 10 y 11 · 64 bits</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Gratis para clientes de Skatos Gamestore</li>
+        </ul>
+      </div>
+
+      <aside class="tarjeta-archivo" aria-label="Datos del archivo que se descarga">
+        <div class="archivo-icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4v5"/><path d="M8 14h4"/></svg>
+        </div>
+        <p class="archivo-nombre">Activador Skatos.exe</p>
+        <p class="archivo-desc">Activador de archivos .LUA</p>
+        <dl class="archivo-datos">
+          <div><dt>Versión</dt><dd>2.0.0</dd></div>
+          <div><dt>Tamaño</dt><dd>12 MB</dd></div>
+          <div><dt>Sistema</dt><dd>Windows 10 / 11</dd></div>
+        </dl>
+        <p class="sello">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          Descarga oficial de Skatos Gamestore
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="pasos" id="instalacion" aria-labelledby="titulo-pasos">
+    <div class="contenido">
+      <p class="seccion-etiqueta">Paso a paso</p>
+      <h2 id="titulo-pasos">Instálalo en menos de un minuto</h2>
+      <p class="bajada">Sigue estos pasos en orden. Si Windows muestra un aviso azul, tranquilo: es normal y aquí te explicamos exactamente qué hacer.</p>
+
+      <ol class="lista-pasos">
+        <li>
+          <span class="numero" aria-hidden="true">1</span>
+          <div>
+            <h3>Descarga el archivo</h3>
+            <p>Pulsa el botón <strong>«Descargar Activador Skatos»</strong>. Se guardará <code>Activador Skatos.exe</code> en tu carpeta <strong>Descargas</strong>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="numero" aria-hidden="true">2</span>
+          <div>
+            <h3>Abre el Activador</h3>
+            <p>Haz doble clic en el archivo descargado. Es portable: <strong>no se instala nada</strong> en tu PC y no necesitas programas adicionales.</p>
+          </div>
+        </li>
+        <li>
+          <span class="numero" aria-hidden="true">3</span>
+          <div>
+            <h3>Si aparece el aviso azul de Windows</h3>
+            <p>Windows muestra una pantalla azul («Windows protegió tu PC») con los programas nuevos que no tienen un certificado de firma de pago. <strong>No es un virus.</strong></p>
+            <figure class="captura-aviso">
+              <img src="aviso-smartscreen.png" width="668" height="623" loading="lazy" decoding="async" alt="Ventana azul real de Windows: «Windows protegió su PC». Muestra Aplicación: Activador Skatos.exe, Editor: Editor desconocido y los botones Ejecutar de todas formas y No ejecutar.">
+              <figcaption>Así se ve exactamente, después de pulsar «Más información». El botón «Ejecutar de todas formas» es el blanco de la izquierda.</figcaption>
+            </figure>
+            <p>Pulsa <strong>«Más información»</strong> y después <strong>«Ejecutar de todas formas»</strong>.</p>
+            <p class="nota">Solo debes ver este aviso con el archivo descargado desde esta página. Si te llegó por otro sitio, no lo abras.</p>
+          </div>
+        </li>
+        <li>
+          <span class="numero" aria-hidden="true">4</span>
+          <div>
+            <h3>Escribe tu clave y pulsa «Hacer Magia con mi Producto»</h3>
+            <p>El Activador se conecta con la tienda, valida tu clave de un solo uso y descarga tus archivos. Después elige <strong>Instalación automática en Steam</strong> (recomendado) o <strong>Descarga manual</strong>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="numero" aria-hidden="true">5</span>
+          <div>
+            <h3>Listo</h3>
+            <p>Cuando veas <strong>«¡Todo se aplicó correctamente!»</strong>, ya puedes cerrar la ventana o borrar el Activador. Si Steam estaba abierto, reinícialo para ver tus juegos.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="confianza" aria-labelledby="titulo-confianza">
+    <div class="contenido">
+      <p class="seccion-etiqueta">Seguridad</p>
+      <h2 id="titulo-confianza">¿Por qué puedes confiar en esta descarga?</h2>
+      <div class="rejilla-confianza">
+        <article>
+          <div class="icono-confianza" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Es el enlace oficial</h3>
+          <p>Esta página pertenece a Skatos Gamestore. Descarga siempre el Activador desde aquí y desconfía de copias enviadas por otros sitios o personas.</p>
+        </article>
+        <article>
+          <div class="icono-confianza" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          </div>
+          <h3>Tu clave y tus datos están seguros</h3>
+          <p>El Activador solo pide tu clave de un solo uso. Nunca te pedirá la contraseña de Steam, datos bancarios ni instalar programas adicionales.</p>
+        </article>
+        <article>
+          <div class="icono-confianza" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </div>
+          <h3>Sin rastros en tu PC</h3>
+          <p>No crea accesos directos ni se instala. Cuando termines puedes borrarlo; el propio Activador te lo indica en la pantalla final.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="preguntas" aria-labelledby="titulo-preguntas">
+    <div class="contenido">
+      <p class="seccion-etiqueta">Dudas frecuentes</p>
+      <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Por qué Windows muestra un aviso azul?</summary>
+        <p>Porque el Activador es gratuito y no tiene un certificado de firma digital (ese certificado cuesta cientos de dólares al año). Windows lo muestra con cualquier programa nuevo descargado de internet. Verás una pantalla azul como la del paso 3: pulsa «Más información» y luego «Ejecutar de todas formas».</p>
+      </details>
+      <details>
+        <summary>¿Qué hago si mi antivirus bloquea el archivo?</summary>
+        <p>No desactives tu antivirus. Escríbenos por Instagram a <a href="https://www.instagram.com/skatos.gamestore/" target="_blank" rel="noopener">@skatos.gamestore</a> y te ayudamos a resolverlo.</p>
+      </details>
+      <details>
+        <summary>¿Necesito tener Steam instalado?</summary>
+        <p>Para la instalación automática sí: el Activador copia los archivos directamente en tu carpeta de Steam. Si no detecta Steam en tu PC, te ofrece la descarga manual para que los actives tú mismo.</p>
+      </details>
+      <details>
+        <summary>¿Puedo volver a descargar el Activador?</summary>
+        <p>Sí. Esta página y el enlace no cambian. Tu clave de un solo uso solo se gasta la primera vez que la validas.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <div class="contenido cierre-caja">
+      <div>
+        <h2>¿Aún no tienes tu clave?</h2>
+        <p>Escríbenos por Instagram o explora el catálogo de juegos disponibles.</p>
+      </div>
+      <div class="cierre-acciones">
+        <a class="boton secundario" href="https://www.instagram.com/skatos.gamestore/" target="_blank" rel="noopener">Escribir por Instagram</a>
+        <a class="enlace-secundario" href="catalogo.html">Ver catálogo <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenido pie-fila">
+    <p>Skatos Gamestore · <a href="https://www.instagram.com/skatos.gamestore/" target="_blank" rel="noopener">Instagram @skatos.gamestore</a></p>
+    <nav class="pie-enlaces" aria-label="Enlaces del pie">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="activador.html">Activador</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

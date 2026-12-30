@@ -32,9 +32,14 @@
   .boton.secundario:hover { background:var(--panel2); }
   .titulo-seccion { margin:0 0 6px; font-size:clamp(1.3rem,3vw,1.6rem); font-weight:800; letter-spacing:-.015em; }
   .bajada { margin:0 0 20px; color:var(--apagado); }
-  footer { border-top:1px solid var(--borde); padding:22px 20px 28px; color:var(--apagado); font-size:.92rem; text-align:center; background:rgba(5,5,6,.55); }
+  footer { border-top:1px solid var(--borde); padding:20px 0 22px; color:var(--apagado); font-size:.92rem; background:rgba(5,5,6,.55); }
+  .pie-fila { display:flex; align-items:center; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; }
+  .pie-fila p { margin:0; }
   footer a { color:var(--acento-claro); text-decoration:none; font-weight:700; }
   footer a:hover { text-decoration:underline; }
+  .pie-enlaces { display:flex; gap:16px; flex-wrap:wrap; }
+  .pie-enlaces a { color:var(--apagado); font-weight:600; }
+  .pie-enlaces a:hover { color:var(--texto); text-decoration:none; }
   /* Portada */
   .portada { flex:1; }
   .barra { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 0; }
@@ -79,7 +84,7 @@
   #lista li { background:var(--panel); border:1px solid var(--borde); border-left:3px solid var(--acento); border-radius:9px; padding:11px 14px; overflow-wrap:anywhere; box-shadow:0 4px 14px rgba(0,0,0,.28); }
   .vacio { color:var(--apagado); text-align:center; margin:56px 0; }
   @media (max-width:760px) { .caracteristicas { grid-template-columns:1fr; } .datos { grid-template-columns:1fr; } }
-  @media (max-width:560px) { .buscador { flex-direction:column; align-items:stretch; } #contar { text-align:right; } .barra { padding:18px 0; } .hero { padding-top:34px; } .llamada { padding:22px; } .logo-marca { width:46px; height:46px; } .logo-texto strong { font-size:.8rem; } .enlace { padding:8px 13px; } body::after { background-size:390px auto, 340px auto; background-position:right -120px top 70px, left -130px bottom -30px; } }
+  @media (max-width:560px) { .buscador { flex-direction:column; align-items:stretch; } #contar { text-align:right; } .barra { padding:18px 0; } .hero { padding-top:34px; } .llamada { padding:22px; } .logo-marca { width:46px; height:46px; } .logo-texto strong { font-size:.8rem; } .cabecera-fila { flex-wrap:wrap; gap:10px 12px; } .enlaces { gap:2px; } .enlace { padding:7px 10px; font-size:.85rem; } body::after { background-size:390px auto, 340px auto; background-position:right -120px top 70px, left -130px bottom -30px; } }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .boton, .ficha, .enlace { transition:none; } }
 </style>
 </head>
@@ -92,7 +97,9 @@
         <span class="logo-texto"><strong>Skatos Game Catalog</strong><span>Catálogo de juegos</span></span>
       </a>
       <nav class="enlaces" aria-label="Navegación principal">
-        <a class="enlace" href="index.html">← Inicio</a>
+        <a class="enlace" href="index.html">Inicio</a>
+        <a class="enlace activo" href="catalogo.html" aria-current="page">Catálogo</a>
+        <a class="enlace" href="activador.html">Activador</a>
       </nav>
     </div>
     <div class="buscador">
@@ -108,8 +115,13 @@
   <p id="vacio" class="vacio" hidden></p>
 </main>
 <footer>
-  <div class="contenido">
-    Contacto: <a href="https://www.instagram.com/skatos.gamestore/" target="_blank" rel="noopener">Instagram @skatos.gamestore</a>
+  <div class="contenido pie-fila">
+    <p>Contacto: <a href="https://www.instagram.com/skatos.gamestore/" target="_blank" rel="noopener">Instagram @skatos.gamestore</a></p>
+    <nav class="pie-enlaces" aria-label="Enlaces del pie">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="activador.html">Activador</a>
+    </nav>
   </div>
 </footer>
 <script>
