@@ -68,11 +68,8 @@
   .etiqueta::before { content: ""; width: 22px; height: 2px; background: var(--acento); }
   h1 { margin: 0 0 16px; font-size: clamp(2.05rem, 4.6vw, 3.05rem); font-weight: 900; line-height: 1.06; letter-spacing: -.03em; }
   h1 span { color: var(--acento); }
-  .entradilla { margin: 0 0 20px; max-width: 540px; color: var(--texto-2); font-size: 1.06rem; }
-  .aviso-pausa { margin: 0 0 24px; max-width: 560px; padding: 14px 16px; border-radius: 10px; background: var(--acento-suave); border: 1px solid rgba(216,30,57,.28); color: var(--texto); font-size: .93rem; }
-  .aviso-pausa strong { color: var(--acento-oscuro); }
+  .entradilla { margin: 0 0 28px; max-width: 540px; color: var(--texto-2); font-size: 1.06rem; }
   .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
-  .boton.inactivo { background: var(--borde-fuerte); color: var(--texto-2); box-shadow: none; cursor: not-allowed; }
   .boton {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     text-decoration: none; font-weight: 800; font-size: 1rem;
@@ -213,13 +210,12 @@
       <div class="portada-texto">
         <p class="etiqueta">Activador oficial · Windows</p>
         <h1>Descarga el Activador de archivos <span>.LUA</span></h1>
-        <p class="entradilla">La herramienta oficial de Skatos Gamestore para activar tus productos en Steam. Descarga el archivo, ábrelo y escribe tu clave de un solo uso.</p>
-        <p class="aviso-pausa"><strong>Descarga pausada temporalmente:</strong> estamos corrigiendo una alerta falsa de Windows que afecta al Activador. La descarga vuelve muy pronto; si necesitas ayuda, escríbenos por Instagram.</p>
+        <p class="entradilla">La herramienta oficial de Skatos Gamestore para activar tus productos en Steam. Descarga el ZIP, extráelo, abre el Activador y escribe tu clave de un solo uso.</p>
         <div class="acciones">
-          <span class="boton inactivo" aria-disabled="true">
+          <a class="boton" href="descargas/Activador%20Skatos.zip" download="Activador Skatos.zip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
-            Descarga en pausa
-          </span>
+            Descargar Activador (ZIP)
+          </a>
           <a class="enlace-secundario" href="catalogo.html">Ver catálogo de juegos <span aria-hidden="true">→</span></a>
         </div>
         <ul class="garantias">
@@ -233,8 +229,8 @@
         <div class="archivo-icono" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4v5"/><path d="M8 14h4"/></svg>
         </div>
-        <p class="archivo-nombre">Activador Skatos.exe</p>
-        <p class="archivo-desc">Activador de archivos .LUA</p>
+        <p class="archivo-nombre">Activador Skatos.zip</p>
+        <p class="archivo-desc">Paquete portable del Activador (.LUA)</p>
         <dl class="archivo-datos">
           <div><dt>Versión</dt><dd>2.0.0</dd></div>
           <div><dt>Tamaño</dt><dd>12 MB</dd></div>
@@ -259,14 +255,15 @@
           <span class="numero" aria-hidden="true">1</span>
           <div>
             <h3>Descarga el archivo</h3>
-            <p>Pulsa el botón <strong>«Descargar Activador Skatos»</strong>. Se guardará <code>Activador Skatos.exe</code> en tu carpeta <strong>Descargas</strong>.</p>
+            <p>Pulsa el botón <strong>«Descargar Activador (ZIP)»</strong>. Se guardará <code>Activador Skatos.zip</code> en tu carpeta <strong>Descargas</strong>.</p>
           </div>
         </li>
         <li>
           <span class="numero" aria-hidden="true">2</span>
           <div>
-            <h3>Abre el Activador</h3>
-            <p>Haz doble clic en el archivo descargado. Es portable: <strong>no se instala nada</strong> en tu PC y no necesitas programas adicionales.</p>
+            <h3>Descomprime el ZIP y abre el Activador</h3>
+            <p>Haz clic derecho sobre <code>Activador Skatos.zip</code>, elige <strong>«Extraer todo…»</strong> y pulsa <strong>«Extraer»</strong>. Después abre la carpeta que se crea y haz doble clic en <code>Activador Skatos.exe</code>.</p>
+            <p class="nota">No ejecutes el programa desde dentro del ZIP y no borres ni separes la carpeta <code>_internal</code> que va junto al <code>.exe</code>. Es portable: <strong>no se instala nada</strong> en tu PC.</p>
           </div>
         </li>
         <li>
@@ -324,7 +321,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
           </div>
           <h3>Sin rastros en tu PC</h3>
-          <p>No crea accesos directos ni se instala. Cuando termines puedes borrarlo; el propio Activador te lo indica en la pantalla final.</p>
+          <p>No crea accesos directos ni se instala. Cuando termines puedes borrar la carpeta completa que extrajiste; el propio Activador te lo indica en la pantalla final.</p>
         </article>
       </div>
     </div>
