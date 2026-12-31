@@ -68,8 +68,11 @@
   .etiqueta::before { content: ""; width: 22px; height: 2px; background: var(--acento); }
   h1 { margin: 0 0 16px; font-size: clamp(2.05rem, 4.6vw, 3.05rem); font-weight: 900; line-height: 1.06; letter-spacing: -.03em; }
   h1 span { color: var(--acento); }
-  .entradilla { margin: 0 0 28px; max-width: 540px; color: var(--texto-2); font-size: 1.06rem; }
+  .entradilla { margin: 0 0 20px; max-width: 540px; color: var(--texto-2); font-size: 1.06rem; }
+  .aviso-pausa { margin: 0 0 24px; max-width: 560px; padding: 14px 16px; border-radius: 10px; background: var(--acento-suave); border: 1px solid rgba(216,30,57,.28); color: var(--texto); font-size: .93rem; }
+  .aviso-pausa strong { color: var(--acento-oscuro); }
   .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .boton.inactivo { background: var(--borde-fuerte); color: var(--texto-2); box-shadow: none; cursor: not-allowed; }
   .boton {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     text-decoration: none; font-weight: 800; font-size: 1rem;
@@ -211,11 +214,12 @@
         <p class="etiqueta">Activador oficial · Windows</p>
         <h1>Descarga el Activador de archivos <span>.LUA</span></h1>
         <p class="entradilla">La herramienta oficial de Skatos Gamestore para activar tus productos en Steam. Descarga el archivo, ábrelo y escribe tu clave de un solo uso.</p>
+        <p class="aviso-pausa"><strong>Descarga pausada temporalmente:</strong> estamos corrigiendo una alerta falsa de Windows que afecta al Activador. La descarga vuelve muy pronto; si necesitas ayuda, escríbenos por Instagram.</p>
         <div class="acciones">
-          <a class="boton" href="descargas/Activador%20Skatos.exe" download="Activador Skatos.exe">
+          <span class="boton inactivo" aria-disabled="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
-            Descargar Activador Skatos
-          </a>
+            Descarga en pausa
+          </span>
           <a class="enlace-secundario" href="catalogo.html">Ver catálogo de juegos <span aria-hidden="true">→</span></a>
         </div>
         <ul class="garantias">
